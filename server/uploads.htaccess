@@ -1,0 +1,6 @@
+# Aucun script ne doit s'exécuter dans le dossier des médias.
+<FilesMatch "\.(?i:php[0-9]?|phtml|phar|pl|py|cgi|sh|shtml|asp|aspx|jsp)$">
+	Require all denied
+</FilesMatch>
+Options -ExecCGI -Indexes
+RemoveHandler .php .phtml .php7 .php8

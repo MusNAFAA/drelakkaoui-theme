@@ -1,0 +1,11 @@
+---
+# Déploiement automatique par cPanel « Git Version Control ».
+# Le dépôt est cloné dans ~/repositories/drelakkaoui-theme ; ces tâches copient
+# le thème dans WordPress et protègent le dossier des médias.
+deployment:
+  tasks:
+    - export THEMEPATH=/home/drelakkaoui/public_html/wp-content/themes/drelakkaoui
+    - export UPLOADS=/home/drelakkaoui/public_html/wp-content/uploads
+    - /bin/mkdir -p $THEMEPATH $UPLOADS
+    - /bin/cp -R theme/drelakkaoui/. $THEMEPATH/
+    - /bin/cp server/uploads.htaccess $UPLOADS/.htaccess
