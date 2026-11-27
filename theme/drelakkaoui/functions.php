@@ -18,3 +18,4 @@ require DRK_DIR . '/inc/cpt.php';
 require DRK_DIR . '/inc/meta.php';
 require DRK_DIR . '/inc/customizer.php';
 require DRK_DIR . '/inc/security.php';
+require DRK_DIR . '/inc/polylang.php';
