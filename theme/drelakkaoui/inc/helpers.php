@@ -140,3 +140,13 @@ function drk_query( string $type, array $args = array() ): WP_Query {
 function drk_play_icon( int $size = 14 ): string {
 	return sprintf( '<svg width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="#1A5080" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', $size );
 }
+
+/**
+ * Texte multi-lignes échappé, avec les plages horaires / numéros isolés en gauche→droite
+ * (évite « 16:30 – 8:30 » en arabe).
+ */
+function drk_text_bidi( string $text ): string {
+	$html = esc_html( $text );
+	$html = preg_replace( '/(\d[\d:h.\s]*(?:\s*[–-]\s*\d[\d:h.]*)?)/u', '<span class="ltr">$1</span>', $html );
+	return nl2br( $html );
+}

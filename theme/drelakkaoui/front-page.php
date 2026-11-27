@@ -68,7 +68,7 @@ $drk_h2 = $drk_hero( $drk_other, $drk_twin );
 	<div class="infos">
 		<div class="infos__item">
 			<span class="infos__label"><?php drk_e( 'hours' ); ?></span>
-			<span><?php echo nl2br( esc_html( drk_opt( 'hours', true ) ) ); ?></span>
+			<span><?php echo drk_text_bidi( drk_opt( 'hours', true ) ); ?></span>
 		</div>
 		<div class="infos__item">
 			<span class="infos__label"><?php drk_e( 'address' ); ?></span>
@@ -220,7 +220,7 @@ $drk_parcours = $drk_page ? drk_lines( drk_meta( $drk_page, 'parcours' ) ) : arr
 				<?php if ( drk_opt( 'address', true ) ) : ?>
 					<span><?php echo nl2br( esc_html( drk_opt( 'address', true ) ) ); ?></span>
 				<?php endif; ?>
-				<span><?php echo nl2br( esc_html( drk_opt( 'hours', true ) ) ); ?></span>
+				<span><?php echo drk_text_bidi( drk_opt( 'hours', true ) ); ?></span>
 				<?php if ( drk_whatsapp_href() ) : ?>
 					<a class="btn btn--blanc" style="align-self:flex-start" href="<?php echo esc_url( drk_whatsapp_href() ); ?>" rel="noopener">WhatsApp</a>
 				<?php endif; ?>
