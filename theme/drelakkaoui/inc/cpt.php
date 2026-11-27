@@ -96,3 +96,16 @@ add_action(
 
 /** Réécritures à jour quand on active le thème. */
 add_action( 'after_switch_theme', 'flush_rewrite_rules' );
+
+/** Titres des archives dans la langue du visiteur. */
+add_filter(
+	'post_type_archive_title',
+	function ( $title, $post_type ) {
+		return array(
+			'examen'       => drk_t( 'examens' ),
+			'cas_clinique' => drk_t( 'videos' ),
+		)[ $post_type ] ?? $title;
+	},
+	10,
+	2
+);
