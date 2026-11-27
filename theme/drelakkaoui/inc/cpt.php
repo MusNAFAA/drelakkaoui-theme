@@ -44,7 +44,7 @@ add_action(
 				'show_in_rest'  => true,
 				'menu_icon'     => 'dashicons-clipboard',
 				'menu_position' => 21,
-				'supports'      => array( 'title', 'editor', 'excerpt', 'page-attributes', 'revisions' ),
+				'supports'      => array( 'title', 'editor', 'excerpt', 'page-attributes', 'revisions', 'custom-fields' ),
 			)
 		);
 
@@ -64,7 +64,7 @@ add_action(
 				'show_in_rest'  => true,
 				'menu_icon'     => 'dashicons-video-alt3',
 				'menu_position' => 22,
-				'supports'      => array( 'title', 'editor', 'page-attributes' ),
+				'supports'      => array( 'title', 'editor', 'page-attributes', 'custom-fields' ),
 			)
 		);
 	}

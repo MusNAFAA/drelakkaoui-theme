@@ -132,6 +132,7 @@ html[dir="ltr"] .hero__panel[lang="fr"] .hero__title, html[dir="rtl"] .hero__pan
 .infos__item + .infos__item { border-inline-start: 1px solid var(--trait); }
 .infos__label { font-size: 14px; color: var(--texte-doux); }
 @media (max-width: 860px) {
+	.infos { grid-template-columns: 1fr; }
 	.infos__item { padding-inline: 0; }
 	.infos__item + .infos__item { border-inline-start: 0; border-block-start: 1px solid var(--trait); }
 }
