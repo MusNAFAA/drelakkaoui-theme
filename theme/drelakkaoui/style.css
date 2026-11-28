@@ -185,6 +185,20 @@ html[dir="ltr"] .hero__panel[lang="fr"] .hero__title, html[dir="rtl"] .hero__pan
 .parcours span:first-child { color: var(--marine); font-weight: 500; }
 
 /* ---------- Rendez-vous ---------- */
+.cabinet__tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px; margin-block-end: 32px; }
+.cabinet__tete p { max-width: 34em; color: var(--texte); font-size: 17px; margin: 0; }
+.cabinet__grille { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: minmax(180px, 22vw); gap: 16px; }
+.cabinet__photo { position: relative; margin: 0; border-radius: var(--rayon-m); overflow: hidden; background: var(--brume-2); }
+.cabinet__photo--grande { grid-row: span 2; }
+.cabinet__photo:nth-child(4):last-child { grid-column: span 2; }
+.cabinet__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cabinet__photo figcaption { position: absolute; inset-inline-start: 12px; inset-block-end: 12px; background: rgba(15, 42, 68, .78); color: var(--blanc); font-size: 13px; padding: 6px 12px; border-radius: 999px; }
+@media (min-width: 1240px) { .cabinet__grille { grid-auto-rows: 270px; } }
+@media (max-width: 860px) {
+	.cabinet__grille { grid-template-columns: 1fr 1fr; grid-auto-rows: 40vw; gap: 10px; }
+	.cabinet__photo--grande { grid-column: span 2; grid-row: auto; }
+}
+.ancre { position: relative; top: -96px; display: block; height: 0; }
 .rdv { display: flex; flex-wrap: wrap; gap: 24px; }
 .rdv__carte { flex: 1 1 440px; background: var(--marine); color: var(--blanc); border-radius: var(--rayon-l); padding: clamp(32px, 4vw, 52px); display: flex; flex-direction: column; gap: 24px; }
 .rdv__tel { color: var(--blanc); font-size: clamp(32px, 4vw, 44px); font-weight: 600; text-decoration: none; }

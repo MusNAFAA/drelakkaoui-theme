@@ -54,6 +54,8 @@ function drk_t( string $key, ?string $lang = null ): string {
 		'play'             => array( 'fr' => 'Lire la vidéo', 'ar' => 'تشغيل الفيديو' ),
 		'docteur'          => array( 'fr' => 'Le Docteur', 'ar' => 'الطبيب' ),
 		'rdv_title'        => array( 'fr' => 'Prendre rendez-vous', 'ar' => 'حجز موعد' ),
+		'cabinet_title'    => array( 'fr' => 'Le cabinet', 'ar' => 'العيادة' ),
+		'cabinet_intro'    => array( 'fr' => 'Centre Médical El Menzeh, avenue des FAR à Rabat. Accueil, consultation et échographie sur place.', 'ar' => 'المركز الطبي المنزه، شارع القوات المسلحة الملكية بالرباط. الاستقبال والفحص والفحص بالصدى في عين المكان.' ),
 		'urgence'          => array( 'fr' => 'En cas d’urgence médicale, appelez le', 'ar' => 'في حالة طوارئ طبية، اتصل بالرقم' ),
 		'map'              => array( 'fr' => 'Plan d’accès au cabinet', 'ar' => 'خريطة الوصول إلى العيادة' ),
 		'home'             => array( 'fr' => 'Accueil', 'ar' => 'الرئيسية' ),

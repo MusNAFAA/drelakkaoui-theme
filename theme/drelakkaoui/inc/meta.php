@@ -35,6 +35,7 @@ function drk_fields(): array {
 			'parcours'   => array( 'label' => 'Accueil — parcours (une ligne par étape : Année | Texte)', 'type' => 'textarea' ),
 			'media'      => array( 'label' => 'Accueil — mention média (ex. passage radio)', 'type' => 'text' ),
 			'media_2'    => array( 'label' => 'Accueil — mention média dans l’autre langue', 'type' => 'text' ),
+			'galerie'    => array( 'label' => 'Accueil — photos du cabinet (une ligne par photo : ID de l’image | légende ; la première est mise en grand)', 'type' => 'textarea' ),
 		),
 	);
 }

@@ -213,7 +213,48 @@ $drk_parcours = $drk_page ? drk_lines( drk_meta( $drk_page, 'parcours' ) ) : arr
 </section>
 <?php endif; ?>
 
+<?php
+$drk_galerie = array();
+foreach ( ( $drk_page ? drk_lines( drk_meta( $drk_page, 'galerie' ) ) : array() ) as $drk_line ) {
+	$drk_parts = array_map( 'trim', explode( '|', $drk_line, 2 ) );
+	$drk_img   = absint( $drk_parts[0] );
+	if ( $drk_img && wp_attachment_is_image( $drk_img ) ) {
+		$drk_galerie[] = array( $drk_img, $drk_parts[1] ?? '' );
+	}
+}
+?>
+<?php if ( $drk_galerie ) : ?>
+<section class="section container" id="cabinet">
+	<div class="cabinet__tete">
+		<h2 class="section-title" style="margin:0"><?php drk_e( 'cabinet_title' ); ?></h2>
+		<p><?php drk_e( 'cabinet_intro' ); ?></p>
+	</div>
+	<div class="cabinet__grille">
+		<?php foreach ( $drk_galerie as $drk_i => $drk_photo ) : ?>
+			<figure class="cabinet__photo<?php echo 0 === $drk_i ? ' cabinet__photo--grande' : ''; ?>">
+				<?php
+				echo wp_get_attachment_image(
+					$drk_photo[0],
+					0 === $drk_i ? 'large' : 'medium_large',
+					false,
+					array(
+						'alt'     => $drk_photo[1] ? $drk_photo[1] : get_post_meta( $drk_photo[0], '_wp_attachment_image_alt', true ),
+						'loading' => 'lazy',
+						'sizes'   => 0 === $drk_i ? '(max-width: 860px) 100vw, 66vw' : '(max-width: 860px) 50vw, 33vw',
+					)
+				);
+				?>
+				<?php if ( $drk_photo[1] ) : ?>
+					<figcaption><?php echo esc_html( $drk_photo[1] ); ?></figcaption>
+				<?php endif; ?>
+			</figure>
+		<?php endforeach; ?>
+	</div>
+</section>
+<?php endif; ?>
+
 <section class="section container" id="rdv">
+	<span id="contact" class="ancre" aria-hidden="true"></span>
 	<div class="rdv">
 		<div class="rdv__carte">
 			<h2 class="section-title" style="margin:0"><?php drk_e( 'rdv_title' ); ?></h2>
