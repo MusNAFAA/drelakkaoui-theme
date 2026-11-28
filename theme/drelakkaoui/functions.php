@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DRK_VERSION', '1.0.0' );
+define( 'DRK_VERSION', '1.0.0.' . (int) filemtime( __DIR__ . '/style.css' ) ); // change à chaque déploiement : force le rechargement du CSS et du JS
 define( 'DRK_DIR', get_template_directory() );
 define( 'DRK_URI', get_template_directory_uri() );
 
