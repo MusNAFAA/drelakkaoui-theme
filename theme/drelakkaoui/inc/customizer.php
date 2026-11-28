@@ -25,6 +25,7 @@ add_action(
 			'map'        => array( 'Lien d’intégration Google Maps (URL « src » de l’iframe)', 'url', '' ),
 			'facebook'   => array( 'Page Facebook', 'url', 'https://www.facebook.com/drelakkaoui/' ),
 			'urgence'    => array( 'Numéro d’urgence', 'text', '141' ),
+			'google_tag' => array( 'Balise Google (ex. GTM-XXXXXXX ou G-XXXXXXX) — vide = pas de mesure d’audience', 'text', '' ),
 		);
 
 		foreach ( $fields as $key => [ $label, $type, $default ] ) {

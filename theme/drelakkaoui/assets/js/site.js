@@ -35,4 +35,15 @@
 		btn.replaceWith(wrap);
 		f.focus();
 	});
+	// Mesure des appels au cabinet (objectif principal du site), si la balise Google est active.
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest('a[href^="tel:"]');
+		if (a && typeof window.gtag === 'function') {
+			window.gtag('event', 'appel_cabinet', { link_url: a.getAttribute('href'), page_location: location.href });
+		}
+		var w = e.target.closest('a[href^="https://wa.me/"]');
+		if (w && typeof window.gtag === 'function') {
+			window.gtag('event', 'whatsapp_cabinet', { page_location: location.href });
+		}
+	});
 })();

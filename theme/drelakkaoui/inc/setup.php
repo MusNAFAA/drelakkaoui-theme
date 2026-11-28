@@ -93,3 +93,27 @@ add_action(
 		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
 	}
 );
+
+/**
+ * Mesure d'audience Google (Analytics) — uniquement si une balise est renseignée
+ * dans Personnaliser › Cabinet, et jamais pour les comptes qui éditent le site.
+ */
+add_action(
+	'wp_head',
+	function () {
+		$id = strtoupper( trim( drk_opt( 'google_tag' ) ) );
+		if ( ! preg_match( '/^(GTM|GT|G)-[A-Z0-9]{4,20}$/', $id ) || current_user_can( 'edit_posts' ) ) {
+			return;
+		}
+		$src = str_starts_with( $id, 'G-' )
+			? 'https://www.googletagmanager.com/gtag/js?id=' . $id
+			: 'https://www.googletagmanager.com/gtm.js?id=' . $id;
+		printf( '<script async src="%s"></script>' . "\n", esc_url( $src ) );
+		echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());";
+		if ( str_starts_with( $id, 'G-' ) ) {
+			printf( "gtag('config','%s');", esc_js( $id ) );
+		}
+		echo "</script>\n";
+	},
+	1
+);
