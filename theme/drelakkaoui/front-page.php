@@ -190,9 +190,11 @@ $drk_parcours = $drk_page ? drk_lines( drk_meta( $drk_page, 'parcours' ) ) : arr
 <?php if ( $drk_bio || $drk_parcours || has_post_thumbnail( $drk_page ) ) : ?>
 <section class="section container" id="docteur">
 	<div class="docteur">
-		<div class="docteur__photo">
-			<?php if ( has_post_thumbnail( $drk_page ) ) { echo get_the_post_thumbnail( $drk_page, 'drk-portrait', array( 'alt' => esc_attr( $drk_defaults[ $drk_lang ]['nom'] ) ) ); } ?>
-		</div>
+		<?php if ( has_post_thumbnail( $drk_page ) ) : ?>
+			<div class="docteur__photo">
+				<?php echo get_the_post_thumbnail( $drk_page, 'drk-portrait', array( 'alt' => esc_attr( $drk_defaults[ $drk_lang ]['nom'] ) ) ); ?>
+			</div>
+		<?php endif; ?>
 		<div class="docteur__texte">
 			<h2 class="section-title" style="margin:0"><?php echo esc_html( $drk_defaults[ $drk_lang ]['nom'] ); ?></h2>
 			<?php if ( $drk_bio ) : ?>
